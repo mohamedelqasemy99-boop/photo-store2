@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متجر الصور الاحترافية | صور مجانية ومدفوعة</title>
+
+    <meta name="description" content="متجر احترافي لصور الويب والإعلانات. تصفح صورنا المجانية، أو اشترِ صورنا الحصرية المدفوعة بجودة عالية وسهولة الدفع عبر PayPal أو واتساب.">
+    <meta name="keywords" content="صور مجانية, صور مدفوعة, صور احترافية, صور عالية الجودة, Elgasemy, متجر صور, خلفيات">
+    <meta name="author" content="Elgasemy">
+    <meta name="robots" content="index, follow">
+
+    <style>
+        /* المتغيرات الأساسية */
+        :root { 
+            --primary-color: #3f51b5; /* أزرق داكن جديد للحركة الاحترافية */
+            --secondary-color: #ffc107; /* أصفر للسعر */
+            --background-color: #0d0d0d;
+            --card-color: #1a1a1a;
+            --text-color: #f5f5f5;
+        } 
+        
+        /* إعادة تعيين */
+        *{margin:0;padding:0;box-sizing:border-box} 
+        
+        /* الجسم الرئيسي */
+        body{
+            font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background:var(--background-color);
+            color:var(--text-color);
+            line-height:1.6;
+            direction:rtl;
+            min-height: 100vh;
+        } 
+        
+        /* الهيدر (العنوان) */
+        header{
+            background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://source.unsplash.com/random/1920x400/?abstract,digital');
+            background-size: cover;
+            background-position: center;
+            padding: 80px 20px;
+            text-align:center;
+            color: #fff;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        } 
+        header h1{
+            font-size:3rem;
+            margin-bottom:10px;
+            text-shadow: 0 0 5px rgba(0,0,0,0.5);
+        } 
+        header p{
+            opacity:.9;
+            font-size:1.2rem;
+            font-weight: 300;
+        } 
+        
+        /* الأقسام والخطوط الفاصلة */
+        section{
+            max-width:1200px;
+            margin:auto;
+            padding:50px 20px
+        } 
+        h2{
+            text-align:center;
+            margin-bottom:40px;
+            font-size: 2rem;
+            color: var(--primary-color);
+        } 
+        .section-divider {
+            border-bottom: 3px solid var(--primary-color);
+            width: 150px;
+            margin: 0 auto 60px;
+            border-radius: 5px;
+        }
+
+        /* تنسيق الشبكة */
+        .grid{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+            gap:30px;
+        } 
+        
+        /* بطاقة الصورة */
+        .card{
+            background:var(--card-color);
+            border-radius:15px;
+            overflow:hidden;
+            box-shadow:0 8px 15px rgba(0,0,0,.4);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid #333;
+        } 
+        .card:hover{ 
+            transform: translateY(-8px);
+            box-shadow:0 15px 30px rgba(0,0,0,.6);
+        } 
+        .card img{
+            width:100%;
+            height:220px;
+            object-fit:cover;
+            border-bottom:3px solid var(--primary-color);
+        } 
+        .card div{
+            padding:18px
+        } 
+        .card p{
+            margin:8px 0;
+            font-size: 1.1rem;
+        } 
+
+        /* السعر */
+        .price{
+            color:var(--secondary-color);
+            font-weight:bold;
+            margin:12px 0;
+            font-size: 1.3rem;
+        } 
+
+        /* زر الشراء */
+        .buy{
+            display:block;
+            background:var(--primary-color);
+            color:#fff;
+            text-align:center;
+            padding:14px;
+            border-radius:8px;
+            text-decoration:none;
+            font-weight:bold;
+            transition:0.3s;
+            margin-top: 15px;
+            letter-spacing: 1px;
+        } 
+        .buy.free {
+             background: #4CAF50; /* لون مختلف للمجاني */
+        }
+        .buy:hover{
+            opacity:.9;
+            background-color: #536dfe;
+        } 
+
+        /* قسم الدفع السريع (CTA) */
+        .cta{
+            background: #1a1a1a;
+            text-align:center;
+            padding:70px 20px;
+            border-top: 1px solid #333;
+        } 
+        .cta h2 {
+            color: var(--secondary-color);
+        }
+        .cta a{
+            display:inline-block;
+            margin:15px 10px;
+            background:#4CAF50;
+            color:#fff;
+            padding:15px 35px;
+            border-radius:8px;
+            text-decoration:none;
+            font-weight:bold;
+            transition:0.3s;
+            min-width: 200px;
+        } 
+        .cta a.whatsapp {
+             background: #25D366;
+        }
+        .cta a:hover{
+            opacity:.95;
+            transform: scale(1.05);
+        } 
+
+        /* الفوتر */
+        footer{
+            text-align:center;
+            padding:25px;
+            background:#000;
+            color: #aaa;
+            font-size: 0.9rem;
+        } 
+        
+        /* استجابة الشاشات الصغيرة */
+        @media(max-width:600px){ 
+            header h1{font-size:2.5rem} 
+            header p{font-size:1.1rem} 
+            .grid{grid-template-columns:1fr}
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>متجر الصور الاحترافية</h1>
+        <p>صور حصرية بجودة 4K للمواقع، الإعلانات، ووسائل التواصل الاجتماعي.</p>
+    </header>
+
+    <section id="free-gallery">
+        <h2>صور مجانية (تحميل مباشر)</h2>
+        <div class="section-divider"></div>
+        <div class="grid">
+            
+            <div class="card">
+                <img src="https://source.unsplash.com/random/400x300/?nature,minimal" alt="صورة طبيعية مجانية عالية الجودة">
+                <div>
+                    <p>منظر طبيعي بسيط وعصري</p>
+                    <p class="price">مجاني (Free)</p>
+                    <a href="https://source.unsplash.com/random/400x300/?nature,minimal" target="_blank" class="buy free">تحميل مباشر (Free Download)</a>
+                </div>
+            </div>
+            
+            <div class="card">
+                <img src="https://source.unsplash.com/random/400x300/?city,skyscrapers" alt="صورة مدن مجانية للإعلانات">
+                <div>
+                    <p>أفق مدينة ضخمة وقت الغروب</p>
+                    <p class="price">مجاني (Free)</p>
+                    <a href="https://source.unsplash.com/random/400x300/?city,skyscrapers" target="_blank" class="buy free">تحميل مباشر (Free Download)</a>
+                </div>
+            </div>
+            
+            <div class="card">
+                <img src="https://source.unsplash.com/random/400x300/?tech,abstract" alt="صورة تقنية مجانية لخلفيات المواقع">
+                <div>
+                    <p>خلفية تجريدية زرقاء رقمية</p>
+                    <p class="price">مجاني (Free)</p>
+                    <a href="https://source.unsplash.com/random/400x300/?tech,abstract" target="_blank" class="buy free">تحميل مباشر (Free Download)</a>
+                </div>
+            </div>
+
+            </div>
+    </section>
+
+    <section id="paid-gallery">
+        <h2>صورنا الحصرية (مدفوعة)</h2>
+        <div class="section-divider"></div>
+        <div class="grid">
+            
+            <div class="card">
+                <img src="9892.jpg" alt="الأضواء الشمالية على الجبال">
+                <div>
+                    <p>الأضواء الشمالية (الشفق القطبي)</p>
+                    <p class="price">25$</p>
+                    <a href="https://paypal.me/Elgasemy" target="_blank" class="buy">الدفع والتحميل</a>
+                </div>
+            </div>
+            
+            <div class="card">
+                <img src="9895.jpg" alt="أفق مدينة نيويورك وجسر بروكلين">
+                <div>
+                    <p>بانوراما مدينة نيويورك وجسر بروكلين</p>
+                    <p class="price">20$</p>
+                    <a href="https://paypal.me/Elgasemy" target="_blank" class="buy">الدفع والتحميل</a>
+                </div>
+            </div>
+            
+            <div class="card">
+                <img src="9891.jpg" alt="لقطة ماكرو لهندباء أبيض وأسود">
+                <div>
+                    <p>لقطة ماكرو (زهرة الهندباء)</p>
+                    <p class="price">15$</p>
+                    <a href="https://paypal.me/Elgasemy" target="_blank" class="buy">الدفع والتحميل</a>
+                </div>
+            </div>
+            
+            <div class="card">
+                <img src="9889.jpg" alt="طريق ريفي في الخريف بأوراق حمراء">
+                <div>
+                    <p>طريق الخريف المليئ بالأوراق</p>
+                    <p class="price">18$</p>
+                    <a href="https://paypal.me/Elgasemy" target="_blank" class="buy">الدفع والتحميل</a>
+                </div>
+            </div>
+            
+            <div class="card">
+                <img src="9894.jpg" alt="غروب الشمس الوردي والأمواج على الشاطئ">
+                <div>
+                    <p>موجة على الشاطئ عند الغروب</p>
+                    <p class="price">22$</p>
+                    <a href="https://paypal.me/Elgasemy" target="_blank" class="buy">الدفع والتحميل</a>
+                </div>
+            </div>
+            
+            <div class="card">
+                <img src="9890.jpg" alt="امرأة سعيدة في حقل عباد الشمس">
+                <div>
+                    <p>الاستمتاع في حقل عباد الشمس</p>
+                    <p class="price">19$</p>
+                    <a href="https://paypal.me/Elgasemy" target="_blank" class="buy">الدفع والتحميل</a>
+                </div>
+            </div>
+            
+            <div class="card">
+                <img src="9893.jpg" alt="جبال وغابات خضراء في ضوء الشمس الذهبي">
+                <div>
+                    <p>مناظر طبيعية للجبال والغابة</p>
+                    <p class="price">21$</p>
+                    <a href="https://paypal.me/Elgasemy" target="_blank" class="buy">الدفع والتحميل</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="cta">
+        <h2>هل لديك استفسار؟ تواصل معنا أو ادفع مباشرة</h2>
+        
+        <a href="https://paypal.me/Elgasemy" target="_blank" style="background-color: #0070ba;">الدفع عبر PayPal</a>
+        
+        <a href="https://wa.me/212633401515?text=أود%20شراء%20صورة%20احترافية%20من%20المتجر." target="_blank" class="whatsapp">التواصل عبر واتساب</a>
+    </section>
+
+    <footer>
+        <p>© 2025 متجر الصور الاحترافية. جميع الحقوق محفوظة.</p>
+        <p>المطور: Elgasemy</p>
+    </footer>
+
+</body>
+</html>
